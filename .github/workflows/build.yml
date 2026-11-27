@@ -19,21 +19,24 @@ jobs:
 
       - name: Install Buildozer and Cython
         run: |
-          pip3 install --user --upgrade buildozer cython==0.29.36 "pip<24.1"
+          pip3 install --user --upgrade buildozer cython==0.29.36
           echo "$HOME/.local/bin" >> $GITHUB_PATH
 
-      - name: Initialize buildozer.spec if missing
+      - name: Configure buildozer.spec
         run: |
           if [ ! -f buildozer.spec ]; then
             buildozer init
           fi
+          sed -i 's/#p4a.branch = master/p4a.branch = develop/g' buildozer.spec
+          sed -i 's/p4a.branch = master/p4a.branch = develop/g' buildozer.spec
 
       - name: Build APK
         run: |
-          yes | buildozer -v android debug
+          buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: package
           path: bin/*.apk
+
