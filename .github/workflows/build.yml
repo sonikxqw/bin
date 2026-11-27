@@ -24,10 +24,10 @@ jobs:
 
       - name: Configure buildozer.spec
         run: |
-          if [ ! -f buildozer.spec ]; then
-            buildozer init
-          fi
-          sed -i '/\[app\]/a android.accept_sdk_license = True\np4a.branch = develop' buildozer.spec
+          rm -f buildozer.spec
+          buildozer init
+          sed -i 's/# android.accept_sdk_license = False/android.accept_sdk_license = True/g' buildozer.spec
+          sed -i 's/# p4a.branch = master/p4a.branch = develop/g' buildozer.spec
 
       - name: Build APK
         run: |
